@@ -1,0 +1,93 @@
+@font-face{font-family:Body;src:url(fonts/Body-Regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Body;src:url(fonts/Body-Medium.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Typed;src:url(fonts/Typed-Regular.woff2);font-display:swap}
+/* 색은 모두 두 장의 사진에서: 하늘, 표면의 회색, 하강단을 감싼 구릿빛 박막 */
+:root{--sky:#040507;--soil:#c3b9ae;--ink:#1b1714;--bone:#f1ebe3;--dim:#b9afa5;--foil:#e39a5b;--rust:#7d3510}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--soil)}
+body{margin:0;background:var(--soil);color:var(--ink);font:16px/1.6 Body,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+p,h1,h2,ol{margin:0;padding:0}
+#stage{position:relative;height:100vh;height:100svh;min-height:660px;max-height:1200px;overflow:hidden;background:var(--sky);color:var(--bone)}
+#stage::before{content:"";position:absolute;inset:0;background:url(img/moon.jpg) 50% 0/cover}
+#stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 98% at 6% 0,rgba(4,5,7,.92) 55%,transparent),linear-gradient(0deg,rgba(4,5,7,.9),transparent 17%)}
+#stage>*{z-index:1}
+header{position:absolute;left:max(28px,calc(50vw - 620px));top:36px;width:min(44vw,560px)}
+h1{font-size:clamp(34px,4vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+#intro{margin-top:18px;font-size:18px;max-width:30em}
+#alt{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;min-height:62px}
+#ft{font-size:clamp(34px,4.4vw,60px);line-height:1.05;font-weight:600;color:var(--foil);font-variant-numeric:tabular-nums}
+#ago{color:var(--dim)}
+#sub{margin-top:18px;min-height:238px}
+#prev{color:var(--dim);min-height:1.6em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#who{margin-top:10px;font-weight:600;color:var(--dim)}
+#ko{font-size:clamp(22px,2.3vw,31px);line-height:1.36;font-weight:600;margin:2px 0 8px}
+#en{font:17px/1.45 Typed,"Courier New",monospace;color:var(--dim)}
+#term{margin-top:14px;max-width:34em;line-height:1.55}
+#term b,.term b{font-weight:600;color:var(--foil)}
+#path{position:absolute;inset:0;width:100%;height:100%}
+#path text{font:14px Body,sans-serif;fill:var(--bone);paint-order:stroke;stroke:rgba(4,5,7,.75);stroke-width:3px}
+#path .tick{stroke:var(--bone);stroke-opacity:.28}
+#path .join{fill:none;stroke:var(--bone);stroke-width:1.6;stroke-dasharray:5 6;stroke-opacity:.75}
+#path .call{stroke:var(--sky);stroke-width:1.5;fill:var(--bone)}
+#path .call.done{fill:var(--foil)}
+#path .rep{fill:var(--sky);stroke:var(--bone);stroke-width:1.8}
+#ship{position:absolute;left:0;top:0;width:clamp(150px,21vw,290px);will-change:transform;transform-origin:0 0}
+#ship img{display:block;width:100%}
+#ship::before{content:"";position:absolute;left:14%;right:10%;top:70%;height:9%;border-radius:50%;background:#050506;filter:blur(8px);opacity:var(--shade,0)}
+#ship.down img{clip-path:inset(0 0 23% 0)}
+#bar{position:absolute;left:max(28px,calc(50vw - 620px));right:max(28px,calc(50vw - 620px));bottom:22px;display:flex;align-items:center;gap:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+#play{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 18px;border:0;border-radius:4px;background:var(--foil);color:#1c0f05;font-weight:600;font-size:18px;white-space:nowrap}
+#play svg{width:20px;height:20px;fill:currentColor}
+#play:hover{background:#efb07a}
+#seek{flex:1;height:44px;margin:0;accent-color:var(--foil);cursor:pointer}
+#left{white-space:nowrap;font-variant-numeric:tabular-nums;min-width:8.2em;text-align:right}
+:focus-visible{outline:3px solid var(--foil);outline-offset:3px}
+#log{max-width:1296px;margin:0 auto;padding:56px 28px 40px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:56px}
+#note{align-self:start;position:sticky;top:32px}
+#note p{margin-top:12px}
+h2{font-size:28px;line-height:1.2;font-weight:600}
+.key{display:flex;gap:10px;align-items:center}
+.key svg{flex:none;fill:none;stroke:var(--ink);stroke-width:1.8}
+.key circle{fill:var(--rust);stroke:none}
+#lines{list-style:none}
+#lines button{display:grid;grid-template-columns:52px 72px minmax(0,1fr) auto;gap:0 14px;width:100%;min-height:44px;padding:9px 12px;border:0;border-radius:4px;background:none;text-align:left;align-items:baseline}
+#lines button:hover{background:rgba(255,255,255,.28)}
+#lines .now button{background:var(--ink);color:var(--bone)}
+#lines time{font-variant-numeric:tabular-nums}
+#lines .w{font-weight:600}
+#lines .k{font-size:18px;line-height:1.5}
+#lines .e{grid-column:3;font:15px/1.45 Typed,"Courier New",monospace}
+#lines .h{font-weight:600;color:var(--rust);white-space:nowrap}
+#lines .now .h{color:var(--foil)}
+#lines .u,.term{grid-column:3;font-size:15px}
+#lines .u::before{content:"※ "}
+.term{padding:0 12px 12px 164px;max-width:60em}
+.term b{color:var(--rust)}
+#log :focus-visible{outline-color:var(--rust)}
+footer{background:var(--ink);color:var(--dim)}
+footer p{max-width:1296px;margin:0 auto;padding:6px 28px}
+footer p:first-child{padding-top:32px}footer p:last-child{padding-bottom:40px}
+footer a{color:var(--bone)}
+@media(max-width:860px){
+  #stage{min-height:700px}
+  #stage::before{background-size:auto 100%;background-position:62% 0;top:150px}
+  #stage::after{background:linear-gradient(180deg,var(--sky) 150px,rgba(4,5,7,.78) 330px,transparent 62%),linear-gradient(0deg,rgba(4,5,7,.92),transparent 22%)}
+  header{left:18px;right:18px;top:18px;width:auto}
+  h1{font-size:32px}
+  #intro{margin-top:10px;font-size:17px}
+  .on h1{font-size:18px}
+  #alt{margin-top:6px;min-height:42px}#ft{font-size:34px}
+  #sub{margin-top:4px;min-height:178px}#prev{display:none}#who{margin-top:4px}#ko{font-size:21px;margin:0 0 4px}#en{font-size:15px}
+  #term{margin-top:6px;font-size:16px;line-height:1.45}
+  #ship{width:104px}
+  #bar{left:18px;right:18px;bottom:12px;flex-wrap:wrap;gap:4px 14px}
+  #seek{order:3;flex:1 0 100%}#left{margin-left:auto}
+  #log{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 8px 32px}
+  #note{position:static;padding:0 10px}
+  #lines button{grid-template-columns:44px minmax(0,1fr) auto;padding:9px 10px;gap:0 10px}
+  #lines .k,#lines .e,#lines .u{grid-column:2/-1}
+  .term{padding:0 10px 12px 64px}
+  footer p{padding-left:18px;padding-right:18px}
+}
