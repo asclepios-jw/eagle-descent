@@ -21,15 +21,26 @@
   </header>
   <div id="bar">
     <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M6 3l15 9-15 9z"/></svg><span id="playText">교신 듣기</span></button>
+    <button id="back" class="step" type="button" aria-label="이 말 처음으로, 한 번 더 누르면 앞 말로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button>
+    <button id="next" class="step" type="button" aria-label="다음 말로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h3v16h-3zM4 4v16l11-8z"/></svg></button>
     <button id="roomBtn" type="button" aria-pressed="false">관제실도 듣기</button>
     <input id="seek" type="range" min="0" step="0.1" value="0" aria-label="재생 위치">
     <span id="left"></span>
   </div>
 </section>
+<section id="real">
+  <div>
+    <h2>같은 자로 그리면</h2>
+    <p>위 그림은 낮은 곳을 크게 벌려 그렸습니다. 여기서는 착륙선과 높이를 같은 자로 그렸습니다. 착륙선의 키는 7m, 750피트를 부른 순간의 높이는 229m입니다. 한 층을 3m로 치면 아파트 76층에서 7m짜리 배가 사람 손으로 내려오는 셈입니다. 가로는 시간입니다.</p>
+  </div>
+  <svg id="scale" role="img" aria-label="750피트부터 땅까지, 고도를 부른 순간마다 착륙선을 실제 비율로 그린 그림"></svg>
+</section>
 <section id="log">
+  <div id="jump"><h3>장면 바로가기</h3><div id="scenes"></div></div>
   <div id="note">
     <h2>교신 전체</h2>
     <p>줄을 누르면 그 자리부터 들립니다. 영어는 NASA가 1969년에 받아쓴 원본 대본 그대로이고, 점 세 개(…)는 그때도 알아듣지 못한 부분입니다. 한국어는 새로 옮겼습니다.</p>
+    <p>키보드로는 스페이스가 재생과 멈춤, 왼쪽·오른쪽 화살표가 앞뒤 말입니다.</p>
     <p>"관제실도 듣기"를 켜면 같은 테이프의 다른 쪽에 녹음된 관제실 안의 말이 함께 들립니다. 이쪽은 원본 대본이 없어 자동 받아쓰기를 다듬었고, 누가 말했는지는 내용으로 짐작했습니다.</p>
     <p class="key"><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg>교신에서 부른 고도</p>
     <p class="key"><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" style="fill:none;stroke:var(--rust);stroke-width:2.4"/></svg>"70", "50"처럼 줄여 불러 앞자리를 추정한 고도</p>
