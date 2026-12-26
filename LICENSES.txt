@@ -1,6 +1,6 @@
 달까지 남은 높이 - 가져다 쓴 것과 이용 조건
 
-1. 교신 음성 (audio/landing.mp3)
+1. 교신 음성 (audio/landing.mp3, audio/room.mp3)
    NASA 존슨우주센터가 디지털로 옮긴 테이프 550-AAG의 일부. 출처: NASA.
    https://archive.org/details/Apollo11Audio (Public Domain Mark 1.0으로 표시되어 있음)
 
